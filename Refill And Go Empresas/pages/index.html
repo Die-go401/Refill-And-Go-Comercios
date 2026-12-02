@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Refill & Go, portal funcional para comercios aliados" />
+    <title>Refill &amp; Go · Portal de Aliados</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Saltar al contenido</a>
+
+    <div id="app">
+      <!-- ============================================================
+           01 · BIENVENIDA (#bienvenida)
+           ============================================================ -->
+      <section id="screen-bienvenida" class="screen active" data-screen="bienvenida" aria-labelledby="title-bienvenida">
+        <header class="landing-head">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark welcome-mark">
+              <img src="../assets/images/04b83.svg" alt="" onerror="this.style.display='none'" />
+            </span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <button class="text-link" type="button" id="btn-landing-help">¿Necesitas ayuda?</button>
+        </header>
+
+        <main class="landing">
+          <section class="hero-copy">
+            <span class="pill">REFILL &amp; GO · ALIADOS COMERCIALES</span>
+            <h1 id="title-bienvenida">Portal para comercios aliados</h1>
+            <h2>Reduce tus descartables y gestiona tus envases retornables</h2>
+            <p>
+              Todo lo que tu equipo necesita para entregar, recibir y mantener los envases en
+              movimiento. Hecho para tu día a día en Lima.
+            </p>
+            <button class="btn primary" type="button" data-go="registro">
+              <img class="button-icon" src="../assets/images/624a6.svg" alt="" onerror="this.style.display='none'" />
+              Registrar mi comercio
+            </button>
+            <button class="btn secondary" type="button" data-go="ingreso">
+              Ya tengo una cuenta, iniciar sesión
+            </button>
+            <button class="back-link" type="button" data-go="bienvenida" id="btn-back-main">
+              ← Volver a la página principal
+            </button>
+          </section>
+
+          <aside class="hero-visual">
+            <img src="../assets/images/978cb.png" alt="Envases retornables Refill & Go" onerror="this.classList.add('img-fallback')" />
+            <div class="hero-notice">
+              <img src="../assets/images/39deb.svg" alt="" onerror="this.style.display='none'" />
+              <span>
+                <strong>Sin depósito. Sin complicaciones.</strong>
+                <small>Un escaneo y una confirmación. Cada envase vuelve al ciclo.</small>
+              </span>
+            </div>
+          </aside>
+        </main>
+
+        <footer class="benefits">
+          <div>
+            <b>Operación ágil</b>
+            <span>Entrega y devolución en un paso.</span>
+          </div>
+          <div>
+            <b>Stock bajo control</b>
+            <span>Reposiciones y recojos en un mismo lugar.</span>
+          </div>
+          <div>
+            <b>Impacto visible</b>
+            <span>Ahorro e indicadores de reutilización.</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ============================================================
+           02 · REGISTRO DE COMERCIO (#registro)
+           ============================================================ -->
+      <section id="screen-registro" class="screen" data-screen="registro" aria-labelledby="title-registro">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="bienvenida">Volver</button>
+          </div>
+          <form class="auth-form" id="form-registro" novalidate>
+            <span class="eyebrow">01 / DATOS DEL COMERCIO</span>
+            <h1 id="title-registro">Registra tu comercio</h1>
+            <p>Gracias por sumarte a una comunidad que reutiliza.</p>
+            <label>
+              Nombre del comercio
+              <input id="reg-nombre" value="Café Brote" placeholder="Ej. Café Brote" required />
+            </label>
+            <label>
+              Dirección
+              <input id="reg-direccion" value="Av. La Paz 640, Miraflores, Lima" placeholder="Dirección del local" required />
+            </label>
+            <label>
+              Teléfono móvil
+              <input id="reg-telefono" value="900123456" maxlength="9" inputmode="numeric" placeholder="9 dígitos, sin espacios" required />
+              <small class="field-hint">9 dígitos, sin espacios</small>
+            </label>
+            <label>
+              Correo electrónico
+              <input id="reg-correo" type="email" value="administracion@cafebrote.example" placeholder="correo@tucomercio.pe" required />
+            </label>
+            <label>
+              Contraseña
+              <input id="reg-clave" type="password" value="refillandgo12" minlength="8" placeholder="Mínimo 8 caracteres" required />
+              <small class="field-hint">Mínimo 8 caracteres</small>
+            </label>
+            <label class="check">
+              <input id="reg-terminos" type="checkbox" checked required />
+              Acepto los términos y condiciones de Refill &amp; Go.
+            </label>
+            <p class="form-error" id="err-registro" hidden></p>
+            <button class="btn primary" type="submit">Registrar comercio</button>
+            <p class="auth-switch">
+              ¿Ya tienes una cuenta?
+              <button class="text-link inline-link" type="button" data-go="ingreso">Ingresar</button>
+            </p>
+            <small class="demo-footnote">Datos de ejemplo · Comercio y cuentas ilustrativos, sin afiliación real.</small>
+          </form>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           03 · VERIFICACIÓN DE CORREO (#verificacion)
+           ============================================================ -->
+      <section id="screen-verificacion" class="screen" data-screen="verificacion" aria-labelledby="title-verificacion">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="registro">Volver</button>
+          </div>
+          <form class="auth-form" id="form-verificacion" novalidate>
+            <span class="eyebrow">02 / VERIFICACIÓN</span>
+            <h1 id="title-verificacion">Verifica tu correo</h1>
+            <p>Enviamos un código a <strong id="verif-email">administracion@cafebrote.example</strong>.</p>
+            <label>Código de 6 dígitos</label>
+            <div class="otp" id="otp-group">
+              <input maxlength="1" inputmode="numeric" value="4" aria-label="Dígito 1" />
+              <input maxlength="1" inputmode="numeric" value="8" aria-label="Dígito 2" />
+              <input maxlength="1" inputmode="numeric" value="2" aria-label="Dígito 3" />
+              <input maxlength="1" inputmode="numeric" value="1" aria-label="Dígito 4" />
+              <input maxlength="1" inputmode="numeric" value="9" aria-label="Dígito 5" />
+              <input maxlength="1" inputmode="numeric" value="3" aria-label="Dígito 6" />
+            </div>
+            <small class="field-hint">Expira en 10 min · Tiempo restante <strong id="otp-timer">09:42</strong></small>
+            <p class="form-error" id="err-verificacion" hidden></p>
+            <button class="btn primary" type="submit">Verificar código</button>
+            <button class="btn secondary" type="button" id="btn-reenviar-otp">Reenviar código</button>
+            <small class="demo-footnote">Datos de ejemplo · Comercio y cuentas ilustrativos, sin afiliación real.</small>
+          </form>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           04 · PENDIENTE DE APROBACIÓN (#pendiente)
+           ============================================================ -->
+      <section id="screen-pendiente" class="screen" data-screen="pendiente" aria-labelledby="title-pendiente">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="bienvenida">Volver</button>
+          </div>
+          <div class="auth-form">
+            <span class="eyebrow">03 / VALIDACIÓN</span>
+            <h1 id="title-pendiente">Cuenta pendiente de aprobación</h1>
+            <p>Refill &amp; Go está validando los datos de <strong id="pend-comercio">Café Brote</strong>.</p>
+            <div class="approval">
+              <span class="clock" aria-hidden="true">◷</span>
+              <h2>¡Recibimos tu solicitud!</h2>
+              <p>Te avisaremos al correo del comercio cuando tu afiliación sea aprobada.</p>
+              <div class="warning">
+                <b>✓ Correo verificado</b>
+                <span>La revisión de datos está pendiente. Aún no tienes acceso al portal.</span>
+              </div>
+            </div>
+            <button class="btn primary" type="button" data-go="ingreso">Volver al inicio de sesión</button>
+            <small class="demo-footnote">Datos de ejemplo · Comercio y cuentas ilustrativos, sin afiliación real.</small>
+          </div>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           05 · INICIAR SESIÓN (#ingreso)
+           ============================================================ -->
+      <section id="screen-ingreso" class="screen" data-screen="ingreso" aria-labelledby="title-ingreso">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="bienvenida">Volver</button>
+          </div>
+          <form class="auth-form" id="form-ingreso" novalidate>
+            <span class="eyebrow">PORTAL DE ALIADOS</span>
+            <h1 id="title-ingreso">Iniciar sesión</h1>
+            <p>Accede con tu cuenta de trabajador según tu rol en el comercio.</p>
+
+            <label>
+              Correo electrónico
+              <input id="login-email" type="email" placeholder="nombre@cafebrote.pe" required autocomplete="username" />
+            </label>
+            <label>
+              Contraseña
+              <input id="login-password" type="password" placeholder="Ingresa tu contraseña" required autocomplete="current-password" />
+            </label>
+
+            <p class="form-error" id="err-ingreso" hidden></p>
+
+            <button class="btn primary" type="submit">Ingresar</button>
+            <div class="auth-links-row">
+              <button class="text-link" type="button" data-go="recuperar">Olvidé mi contraseña</button>
+              <button class="text-link" type="button" data-go="registro">Registrar mi comercio</button>
+            </div>
+
+            <!-- Cuentas de prueba rápidas por rol -->
+            <div class="demo-accounts-box">
+              <div class="demo-accounts-head">
+                <b>Cuentas del comercio (clic para completar)</b>
+                <small>Prueba los permisos de cada rol</small>
+              </div>
+              <div class="demo-accounts-grid" id="demo-accounts-list"></div>
+            </div>
+          </form>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           06 · RECUPERAR CONTRASEÑA (#recuperar)
+           ============================================================ -->
+      <section id="screen-recuperar" class="screen" data-screen="recuperar" aria-labelledby="title-recuperar">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="ingreso">Volver</button>
+          </div>
+          <form class="auth-form" id="form-recuperar" novalidate>
+            <span class="eyebrow">RECUPERAR ACCESO</span>
+            <h1 id="title-recuperar">Recuperar contraseña</h1>
+            <p>Ingresa el correo registrado de tu cuenta para restablecer tu clave.</p>
+            <label>
+              Correo electrónico
+              <input id="rec-email" type="email" placeholder="ana.rios@cafebrote.pe" required />
+            </label>
+            <p class="form-error" id="err-recuperar" hidden></p>
+            <button class="btn primary" type="submit">Continuar</button>
+            <button class="btn secondary" type="button" data-go="ingreso">Volver al inicio de sesión</button>
+          </form>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           07 · NUEVA CONTRASEÑA (#nueva-clave)
+           ============================================================ -->
+      <section id="screen-nueva-clave" class="screen" data-screen="nueva-clave" aria-labelledby="title-nueva-clave">
+        <div class="auth-aside">
+          <a class="brand" href="#bienvenida" data-go="bienvenida">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <span class="eyebrow">COMERCIOS GASTRONÓMICOS / ALIADOS</span>
+          <h2>Tu comida para llevar<br />Sin dejar huella</h2>
+          <img src="../assets/images/978cb.png" alt="Envases circulares" onerror="this.classList.add('img-fallback')" />
+          <p>Un escaneo. Un envase. Muchas nuevas posibilidades.</p>
+          <div class="auth-notice">
+            <img src="../assets/images/19e81.svg" alt="" onerror="this.style.display='none'" />
+            <div>
+              <b>Sin depósito, desde la primera entrega</b>
+              <span>Una operación simple para tu local y un nuevo ciclo para cada envase.</span>
+            </div>
+          </div>
+        </div>
+
+        <main class="auth-main">
+          <div class="auth-top">
+            <span>Portal de aliados comerciales</span>
+            <button type="button" data-go="ingreso">Volver</button>
+          </div>
+          <form class="auth-form" id="form-nueva-clave" novalidate>
+            <span class="eyebrow">NUEVA CONTRASEÑA</span>
+            <h1 id="title-nueva-clave">Crea una nueva contraseña</h1>
+            <p>Usa al menos 6 caracteres para la cuenta <strong id="rec-target-email"></strong>.</p>
+            <label>
+              Nueva contraseña
+              <input id="new-pass-1" type="password" minlength="6" required />
+            </label>
+            <label>
+              Confirmar contraseña
+              <input id="new-pass-2" type="password" minlength="6" required />
+            </label>
+            <p class="form-error" id="err-nueva-clave" hidden></p>
+            <button class="btn primary" type="submit">Guardar contraseña</button>
+          </form>
+        </main>
+      </section>
+
+      <!-- ============================================================
+           PORTAL DE ALIADOS (SHELL DINÁMICO POR ROL)
+           ============================================================ -->
+      <section id="screen-portal" class="screen" data-screen="portal" aria-label="Portal de Aliados">
+        <aside class="sidebar" id="portal-sidebar">
+          <a class="brand" href="#inicio" id="sidebar-brand">
+            <span class="brand-mark"><img src="../assets/images/912af.svg" alt="" onerror="this.style.display='none'" /></span>
+            <strong>Refill &amp; Go</strong>
+          </a>
+          <small>PORTAL DE ALIADOS</small>
+          <nav id="portal-nav" aria-label="Navegación principal"></nav>
+          <div class="sidebar-note">
+            <strong>Comercio aliado · Menos residuos. Más posibilidades.</strong>
+            <span>Refill &amp; Go · Versión 1.0</span>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <header class="topbar">
+            <div class="topbar-commerce">
+              <b id="topbar-name">Café Brote</b>
+              <span id="topbar-address">Miraflores · Av. La Paz 640</span>
+            </div>
+            <div class="topbar-user">
+              <div class="topbar-user-info">
+                <strong id="topbar-user-name">Ana Ríos</strong>
+                <span class="role-badge" id="topbar-user-role">Encargado</span>
+              </div>
+              <button class="btn-logout" type="button" id="btn-logout">Cerrar sesión</button>
+            </div>
+          </header>
+
+          <main class="portal-main" id="portal-view"></main>
+        </div>
+      </section>
+    </div>
+
+    <!-- Drawer lateral reutilizable (Detalle custodia / Detalle promoción / Detalle movimiento) -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden>
+      <aside class="drawer" id="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+        <div id="drawer-content"></div>
+      </aside>
+    </div>
+
+    <!-- Modal de confirmación reutilizable (Recepción reposición / Desactivar cuenta / Ayuda) -->
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal-box" id="modal-box" role="dialog" aria-modal="true">
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Toast de notificaciones -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>
